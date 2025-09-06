@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZAH TECH Portfolio</title>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* General Reset & Variables */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #1e40af;
+            --accent-color: #f59e0b;
+            --text-color: #1f2937;
+            --light-bg: #f8fafc;
+            --white: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Dark Mode Variables */
+        body.dark-mode {
+            --text-color: #e5e7eb;
+            --light-bg: #1f2937;
+            --white: #374151;
+        }
+        
+        body.dark-mode .hero,
+        body.dark-mode header {
+            background: linear-gradient(135deg, #1e40af, #1e3a8a);
+        }
+
+        body.dark-mode .project-image,
+        body.dark-mode .price-badge {
+            background: linear-gradient(135deg, #1e3a8a, #1e40af);
+        }
+
+        body.dark-mode .skill-card,
+        body.dark-mode .project-card,
+        body.dark-mode .contact-form,
+        body.dark-mode .contact-info,
+        body.dark-mode .pricing-card {
+            background: var(--white);
+        }
+
+        body.dark-mode footer {
+            background: #111827;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-bg);
+            transition: background-color 0.3s;
+        }
+
+        /* Message Box Styling */
+        .message-box {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: var(--white);
+            color: var(--text-color);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            z-index: 2000;
+            text-align: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+
+        .message-box.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .message-box h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .message-box button {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+            transition: background 0.3s;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            margin-top: 60px;
+            transition: background 0.3s;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--accent-color);
+            color: white;
+            padding: 0.75rem 2rem;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeInUp 1s ease 0.4s both;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        /* General Section Styling */
+        section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--primary-color);
+            transition: color 0.3s;
+        }
+        
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-image img {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--primary-color);
+            cursor: pointer;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .about-image img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Skills & Services Section (reusing the same style) */
+        .skills-grid, .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card, .service-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s, background-color 0.3s;
+            cursor: pointer;
+        }
+
+        .skill-card:hover, .service-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .skill-icon, .service-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, background-color 0.3s;
+            cursor: pointer;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+            transition: background 0.3s;
+        }
+
+        .project-info {
+            padding: 1.5rem;
+        }
+
+        .project-title {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+            transition: color 0.3s;
+        }
+
+        .project-tech {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+        }
+
+        .tech-tag {
+            background: var(--light-bg);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            color: var(--text-color);
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Pricing Section */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .pricing-card {
+            background: var(--white);
+            padding: 3rem 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s, background-color 0.3s;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .pricing-card.featured {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            transform: scale(1.05);
+        }
+
+        .pricing-card.featured .plan-title {
+            color: var(--white);
+        }
+
+        .pricing-card.featured .cta-button {
+            background: var(--accent-color);
+        }
+
+        .pricing-card.featured li i {
+            color: var(--accent-color);
+        }
+
+        .price-badge {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            display: inline-block;
+            padding: 0.25rem 1rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        .plan-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .price {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .price-details {
+            font-size: 1rem;
+            color: var(--text-color);
+            opacity: 0.8;
+            margin-bottom: 2rem;
+            transition: color 0.3s;
+        }
+
+        .pricing-card.featured .price-details {
+            color: var(--white);
+        }
+
+        .features-list {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 2rem;
+            padding-left: 0;
+        }
+
+        .features-list li {
+            margin-bottom: 1rem;
+        }
+
+        .features-list li i {
+            color: var(--primary-color);
+            margin-right: 0.5rem;
+            transition: color 0.3s;
+        }
+        
+        .pricing-card.featured .price-details {
+            opacity: 0.9;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            transition: background-color 0.3s;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: var(--text-color);
+            transition: color 0.3s;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: var(--secondary-color);
+        }
+
+        .contact-info {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            transition: background-color 0.3s;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            cursor: pointer;
+        }
+
+        .contact-item a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-right: 1rem;
+            transition: color 0.3s;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-color);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            transition: background 0.3s;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 1rem;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        .social-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Dark Mode Toggle Button */
+        .theme-toggle {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            z-index: 1000;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Custom Message Box HTML -->
+    <div id="message-box" class="message-box">
+        <h3 id="message-title"></h3>
+        <p id="message-text"></p>
+        <button onclick="hideMessageBox()">OK</button>
+    </div>
+
+    <!-- Header and Navigation -->
+    <header>
+        <nav>
+            <div class="logo" onclick="scrollToTop()">ZAH TECH</div>
+            <ul class="nav-links">
+                <li><a onclick="scrollToSection('home')">Home</a></li>
+                <li><a onclick="scrollToSection('about')">About</a></li>
+                <li><a onclick="scrollToSection('skills')">Skills</a></li>
+                <li><a onclick="scrollToSection('services')">Services</a></li>
+                <li><a onclick="scrollToSection('projects')">Projects</a></li>
+                <li><a onclick="scrollToSection('pricing')">Pricing</a></li>
+                <li><a onclick="scrollToSection('contact')">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Our Expertise</h1>
+            <p>We provide comprehensive web solutions tailored to meet your unique business needs and goals.</p>
+            <a onclick="scrollToSection('contact')" class="cta-button">Contact Us</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <h2 class="section-title">About Us</h2>
+        <div class="about-content">
+            <div class="about-image">
+                <img src="./images/da18d84f-8790-48b2-bc34-f99da4ee4523.jpg" alt="ZAH TECH Team" onclick="scrollToSection('contact')" title="Click to contact">
+            </div>
+            <div class="about-text">
+                <p>We are a software house with 3 years of experience in creating websites, graphics, and logos. Our goal is to help businesses grow with modern and easy-to-use digital solutions.
+                    Our team works with the latest technologies like <strong>HTML, CSS, JavaScript, Node.js, React, PHP, and Python</strong> to build fast and reliable projects.
+                    We believe in:
+                </p>
+                <ul>
+                    <li>Quality work delivered on time</li>
+                    <li>Creative designs that match your brand</li>
+                    <li>Strong support even after project completion</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2 class="section-title">Our Skills</h2>
+        <div class="skills-grid">
+            <div class="skill-card" onclick="scrollToSection('contact')" title="Click to connect">
+                <div class="skill-icon"><i class="fab fa-html5"></i></div>
+                <h3>HTML</h3>
+            </div>
+            <div class="skill-card" onclick="scrollToSection('contact')" title="Click to connect">
+                <div class="skill-icon"><i class="fab fa-css3-alt"></i></div>
+                <h3>CSS</h3>
+            </div>
+            <div class="skill-card" onclick="scrollToSection('contact')" title="Click to connect">
+                <div class="skill-icon"><i class="fab fa-js-square"></i></div>
+                <h3>JavaScript</h3>
+            </div>
+            <div class="skill-card" onclick="scrollToSection('contact')" title="Click to connect">
+                <div class="skill-icon"><i class="fab fa-node-js"></i></div>
+                <h3>Node.js</h3>
+            </div>
+            <div class="skill-card" onclick="scrollToSection('contact')" title="Click to connect">
+                <div class="skill-icon"><i class="fab fa-react"></i></div>
+                <h3>React</h3>
+            </div>
+            <div class="skill-card" onclick="scrollToSection('contact')" title="Click to connect">
+                <div class="skill-icon"><i class="fab fa-python"></i></div>
+                <h3>Python</h3>
+            </div>
+            <div class="skill-card" onclick="scrollToSection('contact')" title="Click to connect">
+                <div class="skill-icon"><i class="fab fa-php"></i></div>
+                <h3>PHP</h3>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <h2 class="section-title">Our Services</h2>
+        <div class="services-grid">
+            <div class="service-card" onclick="scrollToSection('contact')" title="Click to connect">
+                <div class="service-icon"><i class="fas fa-code"></i></div>
+                <h3>Web Development</h3>
+                <p>Building custom websites and web applications tailored to your business needs, from simple landing pages to complex e-commerce platforms.</p>
+            </div>
+            <div class="service-card" onclick="scrollToSection('contact')" title="Click to connect">
+                <div class="service-icon"><i class="fas fa-paint-brush"></i></div>
+                <h3>Graphics Design</h3>
+                <p>Creating high-quality visual assets for your brand, including marketing materials, social media graphics, and digital art.</p>
+            </div>
+            <div class="service-card" onclick="scrollToSection('contact')" title="Click to connect">
+                <div class="service-icon"><i class="fas fa-lightbulb"></i></div>
+                <h3>Logo Design</h3>
+                <p>Crafting unique and memorable logos that represent your brand identity and stand out from the competition.</p>
+            </div>
+            <div class="service-card" onclick="scrollToSection('contact')" title="Click to connect">
+                <div class="service-icon"><i class="fas fa-chart-line"></i></div>
+                <h3>SEO Services</h3>
+                <p>Optimizing your website to rank higher in search engine results, driving more organic traffic and increasing your online visibility.</p>
+            </div>
+            <div class="service-card" onclick="scrollToSection('contact')" title="Click to connect">
+                <div class="service-icon"><i class="fas fa-code-branch"></i></div>
+                <h3>Frontend Development</h3>
+                <p>Creating user-friendly and responsive interfaces with modern frameworks and libraries.</p>
+            </div>
+            <div class="service-card" onclick="scrollToSection('contact')" title="Click to connect">
+                <div class="service-icon"><i class="fas fa-server"></i></div>
+                <h3>Backend Development</h3>
+                <p>Building robust server-side logic and managing databases to power your web applications.</p>
+            </div>
+            <div class="service-card" onclick="scrollToSection('contact')" title="Click to connect">
+                <div class="service-icon"><i class="fas fa-mobile-alt"></i></div>
+                <h3>Responsive Design</h3>
+                <p>Ensuring your website looks and works perfectly on all devices, from desktops to mobile phones.</p>
+            </div>
+            <div class="service-card" onclick="scrollToSection('contact')" title="Click to connect">
+                <div class="service-icon"><i class="fas fa-cloud"></i></div>
+                <h3>Cloud Services</h3>
+                <p>Deploying and managing applications on cloud platforms like AWS and Firebase for scalability and reliability.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <h2 class="section-title">Our Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card" onclick="openProject('E-Commerce Platform')" title="Click to view project">
+                <div class="project-image"><i class="fas fa-shopping-cart"></i></div>
+                <div class="project-info">
+                    <h3 class="project-title">E-Commerce Platform</h3>
+                    <p>A full-featured e-commerce website with payment, cart, and order management.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">React</span>
+                        <span class="tech-tag">Node.js</span>
+                        <span class="tech-tag">MongoDB</span>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card" onclick="openProject('Online Learning Platform')" title="Click to view project">
+                <div class="project-image"><i class="fas fa-graduation-cap"></i></div>
+                <div class="project-info">
+                    <h3 class="project-title">Online Learning Platform</h3>
+                    <p>An educational platform with video lectures, quizzes, and performance tracking.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Django</span>
+                        <span class="tech-tag">PostgreSQL</span>
+                    </div>
+                </div>
+            </div>
+            <div class="project-card" onclick="openProject('Healthcare Management System')" title="Click to view project">
+                <div class="project-image"><i class="fas fa-heartbeat"></i></div>
+                <div class="project-info">
+                    <h3 class="project-title">Healthcare Management System</h3>
+                    <p>A complete healthcare management solution for doctors and patients.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">React Native</span>
+                        <span class="tech-tag">Firebase</span>
+                        <span class="tech-tag">Express</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Pricing Section -->
+    <section id="pricing">
+        <h2 class="section-title">Pricing Plans</h2>
+        <div class="pricing-grid">
+            <!-- Basic Plan -->
+            <div class="pricing-card">
+                <span class="price-badge">Basic</span>
+                <h3 class="plan-title">Start your online journey</h3>
+                <h1 class="price">$500</h1>
+                <p class="price-details">One-time payment</p>
+                <ul class="features-list">
+                    <li><i class="fas fa-check"></i> Single Page Website</li>
+                    <li><i class="fas fa-check"></i> Basic SEO Optimization</li>
+                    <li><i class="fas fa-check"></i> Mobile-Friendly Design</li>
+                    <li><i class="fas fa-check"></i> 1 Month of Free Support</li>
+                    <li style="text-decoration: line-through; opacity: 0.6;"><i class="fas fa-times"></i> Custom Features</li>
+                </ul>
+                <a onclick="scrollToSection('contact')" class="cta-button">Get Started</a>
+            </div>
+            <!-- Standard Plan (Featured) -->
+            <div class="pricing-card featured">
+                <span class="price-badge">Recommended</span>
+                <h3 class="plan-title">Build a strong online presence</h3>
+                <h1 class="price">$1500</h1>
+                <p class="price-details">One-time payment</p>
+                <ul class="features-list">
+                    <li><i class="fas fa-check"></i> Multi-Page Website</li>
+                    <li><i class="fas fa-check"></i> Advanced SEO</li>
+                    <li><i class="fas fa-check"></i> E-commerce Integration</li>
+                    <li><i class="fas fa-check"></i> 6 Months of Free Support</li>
+                    <li><i class="fas fa-check"></i> 24/7 Priority Support</li>
+                </ul>
+                <a onclick="scrollToSection('contact')" class="cta-button">Get Started</a>
+            </div>
+            <!-- Premium Plan -->
+            <div class="pricing-card">
+                <span class="price-badge">Premium</span>
+                <h3 class="plan-title">For growing businesses</h3>
+                <h1 class="price">$2500+</h1>
+                <p class="price-details">One-time payment</p>
+                <ul class="features-list">
+                    <li><i class="fas fa-check"></i> Custom Web Application</li>
+                    <li><i class="fas fa-check"></i> Full Stack Development</li>
+                    <li><i class="fas fa-check"></i> Database Integration</li>
+                    <li><i class="fas fa-check"></i> 1 Year of Free Support</li>
+                    <li><i class="fas fa-check"></i> Dedicated Project Manager</li>
+                </ul>
+                <a onclick="scrollToSection('contact')" class="cta-button">Get Started</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 class="section-title">Contact Us</h2>
+        <div class="contact-content">
+            <div class="contact-form">
+                <h3>Send a Message</h3>
+                <form id="contactForm">
+                    <div class="form-group">
+                        <label>Name</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Subject</label>
+                        <input type="text" id="subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Message</label>
+                        <textarea id="message" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Send Message</button>
+                </form>
+            </div>
+            <div class="contact-info">
+                <h3>Contact Information</h3>
+                <div class="contact-item">
+                    <a href="mailto:m32418112@gmail.com" target="_blank">
+                        <i class="fas fa-envelope contact-icon"></i>
+                        <div>
+                            <h4>Email</h4>
+                            <p>m32418112@gmail.com</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="contact-item">
+                    <a href="tel:+923700124298" target="_blank">
+                        <i class="fas fa-phone contact-icon"></i>
+                        <div>
+                            <h4>Phone</h4>
+                            <p>+92 370 124298</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt contact-icon"></i>
+                    <div>
+                        <h4>Location</h4>
+                        <p>Lahore, Pakistan</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="social-links">
+            <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin"></i></a>
+            <a href="https://github.com" target="_blank"><i class="fab fa-github"></i></a>
+            <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+            <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+        </div>
+        <p>&copy; 2024 ZAH TECH. All rights reserved.</p>
+    </footer>
+
+    <!-- Theme Toggle Button -->
+    <button class="theme-toggle" onclick="toggleTheme()">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <!-- JavaScript for smooth scrolling and message handling -->
+    <script>
+        // Smoothly scrolls to a section with the given ID
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Scrolls the page to the top
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Displays a custom message box instead of using an alert
+        function showMessageBox(title, message) {
+            const msgBox = document.getElementById('message-box');
+            document.getElementById('message-title').textContent = title;
+            document.getElementById('message-text').textContent = message;
+            msgBox.classList.add('show');
+        }
+
+        // Hides the custom message box
+        function hideMessageBox() {
+            document.getElementById('message-box').classList.remove('show');
+        }
+
+        // Handles click on project cards
+        function openProject(projectName) {
+            showMessageBox('Project Info', `This is a demo. You would be taken to the full ${projectName} project page.`);
+        }
+
+        // Handles form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            showMessageBox('Message Sent', `Thank you, ${name}! Your message has been sent. We will get back to you shortly.`);
+            this.reset();
+        });
+
+        // Toggles between light and dark themes
+        function toggleTheme() {
+            const body = document.body;
+            body.classList.toggle('dark-mode');
+            const icon = document.querySelector('.theme-toggle i');
+            icon.className = body.classList.contains('dark-mode') ? 'fas fa-sun' : 'fas fa-moon';
+        }
+
+        // Initial check for a preferred theme from localStorage (optional)
+        document.addEventListener('DOMContentLoaded', () => {
+            const storedTheme = localStorage.getItem('theme');
+            if (storedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+                document.querySelector('.theme-toggle i').className = 'fas fa-sun';
+            }
+        });
+    </script>
+</body>
+</html>
